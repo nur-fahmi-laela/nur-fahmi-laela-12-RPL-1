@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Form Pembelian - pan_gcu</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #dff5dc;
+      color: #2f6b2f;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #bfe8bd;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #2f6b2f;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 24px;
+      color: #2f6b2f;
+    }
+
+    header img {
+      height: 40px;
+      margin-right: 10px;
+      border-radius: 5px;
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+    }
+
+    nav a {
+      margin-left: 15px;
+      text-decoration: none;
+      color: #2f6b2f;
+      font-weight: bold;
+    }
+
+    .container {
+      max-width: 800px;
+      background-color: #f5fff5;
+      margin: 30px auto;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(47, 107, 47, 0.2);
+    }
+
+    .container h2 {
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .description {
+      text-align: center;
+      font-style: italic;
+      margin-bottom: 30px;
+      font-size: 16px;
+    }
+
+    label {
+      display: block;
+      margin-top: 10px;
+      margin-bottom: 5px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="tel"],
+    textarea,
+    select {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #aacbaa;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+
+    textarea {
+      resize: vertical;
+    }
+
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 10px;
+      background-color: #2f6b2f;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #265826;
+    }
+
+    .products {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-top: 40px;
+    }
+
+    .product-card {
+      background-color: #ffffff;
+      border: 1px solid #c6e5c6;
+      border-radius: 10px;
+      padding: 15px;
+      flex: 1 1 calc(50% - 20px);
+      box-shadow: 0 0 8px rgba(0, 0, 0, 0.05);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .product-card img {
+      width: 100%;
+      max-width: 300px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    .product-card h3 {
+      margin: 10px 0 5px;
+      color: #2f6b2f;
+    }
+
+    .product-card p {
+      text-align: center;
+      font-size: 14px;
+      color: #4a754a;
+    }
+
+    footer {
+      background-color: #bfe8bd;
+      text-align: center;
+      padding: 15px;
+      font-size: 14px;
+      color: #2f6b2f;
+      border-top: 2px solid #2f6b2f;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="logo-container">
+      <img src="icon flowers.jpg" alt="Logo pan_gcu" />
+      <h1>pan_gcu</h1>
+    </div>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">Search</a>
+    </nav>
+  </header>
+
+  <!-- Container Utama -->
+  <div class="container">
+    <h2>Form Pembelian Produk</h2>
+    <p class="description">
+      Sampaikan cinta dan sayang lewat bahasa bunga, karena tak semua dapat terdeskripsikan oleh kata.
+    </p>
+
+    <!-- Form Pembelian -->
+    <form action="/proses-pembelian" method="post">
+
+      <label for="nama">Nama Lengkap:</label>
+      <input type="text" id="nama" name="nama" required>
+
+      <label for="alamat">Alamat Pengiriman:</label>
+      <textarea id="alamat" name="alamat" rows="4" required></textarea>
+
+      <label for="jumlah">Jumlah Barang:</label>
+      <input type="number" id="jumlah" name="jumlah" min="1" required>
+
+      <label for="penerima">Diberikan Kepada:</label>
+      <select id="penerima" name="penerima" required>
+        <option value="" disabled selected hidden>Penerima yang terkasih</option>
+        <option value="kekasih">Kekasih</option>
+        <option value="keluarga">Keluarga</option>
+        <option value="teman">Teman</option>
+        <option value="rekan kerja">Rekan Kerja</option>
+        <option value="guru">Guru</option>
+      </select>
+
+      <label for="bunga">Jenis Bunga:</label>
+      <select id="bunga" name="bunga" required>
+        <option value="" disabled selected hidden>Bunga hari ini</option>
+        <option value="bunga gerbera">Bunga Gerbera</option>
+        <option value="bunga krisan">Bunga Krisan</option>
+        <option value="bunga lily">Bunga Lily</option>
+        <option value="bunga mawar">Bunga Mawar</option>
+      </select>
+
+      <label for="telepon">Nomor Telepon:</label>
+      <input type="tel" id="telepon" name="telepon" pattern="[0-9]{10,13}" placeholder="Contoh: 081234567890" required>
+
+      <label for="catatan">Catatan Tambahan:</label>
+      <textarea id="catatan" name="catatan" rows="3" placeholder="Misalnya: warna merah jika tersedia."></textarea>
+
+      <button type="submit">Beli Sekarang</button>
+    </form>
+
+    <!-- Produk Unggulan -->
+    <div class="products">
+      <div class="product-card">
+        <img src="https://via.placeholder.com/300x200.png?text=Buket+Mawar+Merah" alt="Buket Mawar Merah">
+        <h3>Buket Mawar Merah</h3>
+        <p>Simbol cinta sejati, cocok untuk momen romantis seperti ulang tahun pasangan atau hari valentine.</p>
+      </div>
+      <div class="product-card">
+        <img src="https://via.placeholder.com/300x200.png?text=Rangkaian+Lily+Putih" alt="Rangkaian Lily Putih">
+        <h3>Rangkaian Lily Putih</h3>
+        <p>Elegan dan menenangkan. Cocok untuk ucapan belasungkawa atau penghargaan tulus.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    &copy; 2025 pan_gcu | Alamat: Jl. Hijau No. 123, Indonesia
+  </footer>
+
+</body>
+</html>
